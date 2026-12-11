@@ -42,7 +42,15 @@ read, stored or transmitted** — only measured.
 
 ---
 
+## Assignment 3 prototype — Form Whisper
+
+Turn on **Form Whisper** in the Tracker Eye popup, then open the Nimbus Market sign-up page and focus the email field before typing. If the extension has detected tracking companies on that page, a short note shows the company count. The note disappears when you type or move away. The standard note also times out after a few seconds. The Mock tracker intensity slider does not change the count. For the demo, open `http://localhost:8137/connect.html` and click the referral email field. Select **Skip this field** in the note to move focus to the existing **Skip for now** link. You can then choose whether to follow it. This extra guidance is specific to the Nimbus Market fixture.
+
+Added `src/content/form-whisper/form-whisper.ts`. Updated `src/content/index.ts`, `src/shared/types.ts`, `src/popup/popup.html`, and `src/popup/popup.ts` to connect the feature and its switch.
+
+
 ## Table of contents
+
 
 1. [Deliverable 1 — Which extension to fork (recommendation)](#1--recommendation-which-open-source-base-to-use)
 2. [Deliverable 2 — Architecture overview](#2--architecture-overview)

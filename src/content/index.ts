@@ -18,10 +18,12 @@ import {
 } from "../shared/messages";
 import { EyeOverlay } from "./eye/overlay";
 import { FieldWatcher } from "./field-watcher";
+import { FormWhisper } from "./form-whisper/form-whisper";
 import { MinerCrew } from "./miners/miners";
 
 const overlay = new EyeOverlay();
 const miners = new MinerCrew();
+const formWhisper = new FormWhisper();
 // The eye's flight and the miners are separate study conditions on one watcher.
 let flightOn = true;
 let minersOn = false;
@@ -72,6 +74,7 @@ watcher.install();
 browser.runtime.onMessage.addListener((message: Message) => {
   if (message.type !== "intensity-update") return;
   const config = message.config;
+  formWhisper.update(config.formWhisper, message.result.counts.organizations);
   overlay.apply(config, message.result.dominantOrganization);
 
   const value =
