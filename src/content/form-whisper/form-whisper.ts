@@ -2,11 +2,9 @@ import { describeField, isDisclosureField } from "../fields";
 import { shirtFor } from "../miners/shirts";
 import type { DisclosureKind } from "../../shared/types";
 
-type WhisperKind = Exclude<DisclosureKind, "other" | "preferences" | "account-link">;
-
 // What this kind of data *can* enable. Always "can": the extension sees which
 // trackers are on the page, not whether they receive what is typed here.
-const KIND_NOTES: Record<WhisperKind, string> = {
+const KIND_NOTES: Record<DisclosureKind, string> = {
   email: "Your email can link your visits across many websites.",
   name: "Your name can tie your browsing to your real identity.",
   phone: "Your phone number can link your accounts across apps and websites.",
@@ -16,6 +14,9 @@ const KIND_NOTES: Record<WhisperKind, string> = {
   payment: "Your card details can reveal what you buy and where.",
   identifier: "An ID number can identify you uniquely and permanently.",
   gender: "Your gender can be used to target ads at you.",
+  preferences: "Your interests can be used to target ads at you.",
+  "account-link": "Linking accounts can let companies combine your data.",
+  other: "Even this field can be linked to your profile.",
 };
 
 const MAX_NAMES = 3;
@@ -59,7 +60,7 @@ export class FormWhisper {
   private count = 0;
   private organizations: string[] = [];
   private field: HTMLInputElement | null = null;
-  private kind: WhisperKind | null = null;
+  private kind: DisclosureKind | null = null;
   /** Field whose note was closed with "OK"; stays quiet until focus moves on. */
   private dismissed: HTMLInputElement | null = null;
   private host: HTMLDivElement | null = null;
@@ -117,7 +118,6 @@ export class FormWhisper {
     if (target === this.dismissed) return;
     // Classify using field metadata only. The input listener only dismisses the cue.
     const { kind } = describeField(target);
-    if (kind === "other" || kind === "preferences" || kind === "account-link") return;
     this.field = target;
     this.kind = kind;
     this.render();
