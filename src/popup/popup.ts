@@ -93,6 +93,7 @@ function renderConfig(config: Config): void {
   ($("skin") as HTMLSelectElement).value = config.skin;
   ($("inspection") as HTMLInputElement).checked = config.inspection;
   ($("miners") as HTMLInputElement).checked = config.miners;
+  ($("formWhisper") as HTMLInputElement).checked = config.formWhisper;
   ($("logging") as HTMLInputElement).checked = config.logging;
 
   const overrideOn = $("overrideOn") as HTMLInputElement;
@@ -119,6 +120,9 @@ async function patchConfig(patch: Partial<Config>): Promise<void> {
 
 // --- wiring ------------------------------------------------------------------
 function wire(): void {
+  $("formWhisper").addEventListener("change", (e) =>
+    void patchConfig({ formWhisper: (e.target as HTMLInputElement).checked }),
+  );
   $("eyeEnabled").addEventListener("change", (e) =>
     void patchConfig({ eyeEnabled: (e.target as HTMLInputElement).checked }),
   );

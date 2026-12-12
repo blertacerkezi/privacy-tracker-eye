@@ -42,7 +42,15 @@ read, stored or transmitted** — only measured.
 
 ---
 
+## Assignment 3 prototype — Form Whisper
+
+Turn on **Form Whisper** in the Tracker Eye popup, then open the Nimbus Market sign-up page and focus the email field before typing. If the extension has detected tracking companies on that page, a short note shows how many there are and names up to three of them, each with a colour dot taken from the miner shirts, plus "+N more" for the rest. A second sentence says what this type of data (email, name, phone, address, birthday, password, payment, ID number or gender) *can* enable. It says "can" because the extension only sees which trackers are on the page, not whether they receive what you type. The note stays until you type in the field, click **OK** or move to another element. After **OK** it stays closed for that field until focus moves elsewhere. Form Whisper uses only the field's metadata (type, name, label, autocomplete) and never reads, stores or sends what you type. The Mock tracker intensity slider does not change the count or the names. For the demo, open `http://localhost:8137/connect.html` and click the referral email field. Select **Skip this field** in the note to move focus to the existing **Skip for now** link. You can then choose whether to follow it. This extra guidance is specific to the Nimbus Market fixture.
+
+Added `src/content/form-whisper/form-whisper.ts`. Updated `src/content/index.ts`, `src/shared/types.ts`, `src/popup/popup.html`, and `src/popup/popup.ts` to connect the feature and its switch.
+
+
 ## Table of contents
+
 
 1. [Deliverable 1 — Which extension to fork (recommendation)](#1--recommendation-which-open-source-base-to-use)
 2. [Deliverable 2 — Architecture overview](#2--architecture-overview)

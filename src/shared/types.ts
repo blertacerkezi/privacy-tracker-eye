@@ -172,6 +172,7 @@ export interface Config {
    * chips out of the window. Independent of {@link Config.inspection}.
    */
   miners: boolean;
+  formWhisper: boolean;
   /**
    * Research override. When non-null, the eye ignores measured intensity and
    * uses this fixed value in [0, 1] — used to script experimental conditions.
@@ -188,6 +189,7 @@ export const DEFAULT_CONFIG: Config = {
   skin: "neutral",
   inspection: true,
   miners: true,
+  formWhisper: false,
   intensityOverride: null,
   logging: false,
 };
