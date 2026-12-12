@@ -573,9 +573,9 @@ open the panel to see *how many* companies are watching and *who* they are.
 Company Eyes replaces the one big eye with a small crowd: **one eye for every
 tracking company detected on the page**, each with an iris in that company's
 colours (Google's iris has its four colours). A label above the eyes says the
-count in words, e.g. "7 companies are watching". Hovering an eye shows the
-company's name, its tracker category, its requests and cookies, and its own
-tracking score.
+count in words, e.g. "7 companies are watching". Hovering an eye while the
+eyes rest in their corner shows the company's name, its tracker category, its
+requests and cookies, and its own tracking score.
 
 What the eyes show:
 
@@ -593,7 +593,12 @@ into a form field the whole group flies next to it and every iris follows the
 caret, letter by letter, then sweeps back over the text when you pause. How hard
 they stare depends on what the field asks for (a birthday or password gets a
 wide-eyed, unblinking stare; a hobby tick box barely registers), and the label
-changes to e.g. "7 companies are watching you type your birthday".
+changes to e.g. "7 companies are watching you type your birthday". So that the
+group never gets in the way of the form, it shrinks by 20 % while reading, sits
+beside the field (or above it when the field spans the whole width, i.e. over
+what is already filled in rather than the fields still to come), and lets
+clicks pass through to the page. Hover labels therefore only work while the
+eyes rest in their corner.
 
 **How to turn it on.** Open the Tracker Eye panel (toolbar icon). Below
 *Data miners* there are three new controls:

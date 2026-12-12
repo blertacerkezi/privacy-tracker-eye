@@ -70,11 +70,11 @@ Company Eyes. This shows at a glance how many companies were detected and who th
 
 ### Company Eyes
 
-Company Eyes puts one small eye in a corner of the screen for every tracking company that Tracker Eye detects on the page. The iris has the company's colours, and a label above the eyes says how many companies are watching. Hovering over an eye shows the company's name, its tracker category, its number of requests and its tracking score.
+Company Eyes puts one small eye in a corner of the screen for every tracking company that Tracker Eye detects on the page. The iris has the company's colours, and a label above the eyes says how many companies are watching. Hovering over an eye in its corner shows the company's name, its tracker category, its number of requests and its tracking score.
 
 - **Size:** how many tracker requests the company got, compared with the other companies on the page.
-- **Openness:** how much that company tracks. A company that barely tracks keeps its eye half closed. A company that tracks a lot stares wide open, hardly blinks and gets red veins.
-- **Reading along:** when we click a form field, the eyes fly next to it and follow the cursor while we type. They stare harder at fields like birthday or password.
+- **Openness:** how much that company tracks. A company that barely tracks keeps its eye half closed. A company that tracks a lot stares wide open and hardly blinks; with its own score at 70% or more it also gets red veins.
+- **Reading along:** when we click a form field, the eyes fly next to it and follow the cursor while we type. They stare harder at fields like birthday or password. So that they never get in the way, they shrink a little, go above a field when there is no room beside it, and let clicks pass through to the form.
 
 The panel has a switch, a corner setting and a size setting. The mock intensity slider sets all eyes to the same value, which we use for the demo.
 
