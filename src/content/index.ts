@@ -74,7 +74,11 @@ watcher.install();
 browser.runtime.onMessage.addListener((message: Message) => {
   if (message.type !== "intensity-update") return;
   const config = message.config;
-  formWhisper.update(config.formWhisper, message.result.counts.organizations);
+  formWhisper.update(
+    config.formWhisper,
+    message.result.counts.organizations,
+    message.result.topOrganizations,
+  );
   overlay.apply(config, message.result.dominantOrganization);
 
   const value =

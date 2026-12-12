@@ -27,7 +27,7 @@ Our ideas address two problems from Task 1. A cue near a personal form field com
 
 ### 1. Form Whisper
 
-When we click a personal form field, a small note beside it tells us how many tracking companies were detected on the page.
+When we click a personal form field, a small note beside it tells us how many tracking companies were detected on the page and names up to three of them, each with a colour dot, plus "+N more" for the rest. A short sentence says what this type of data can enable, for example "Your email can link your visits across many websites." We write "can" because the extension detects the companies on the page but cannot show that they receive the data. The note stays until we type or click "OK". It is based only on the field type and never reads what we type.
 
 ![Email field before and after clicking](docs/report-sketches/form-whisper.png)
 
@@ -60,6 +60,6 @@ All names and numbers in the sketches are examples.
 
 ### Ideas selected for Task 3
 
-Form Whisper. This gives us a cue while we are still deciding whether to fill in a personal field. It uses the field type and the detected company count, and the note stays small so the field is easy to use. We can build it with the signals Tracker Eye already provides.
+Form Whisper. This gives us a cue while we are still deciding whether to fill in a personal field. It uses the field type and the detected companies, and the note stays small so the field is easy to use. We can build it with the signals Tracker Eye already provides.
 
 Edge Stripes. This makes the number of detected companies visible at a glance. The stripes sit at the edge of the page, and names appear only on hover so they take up little space. The existing list of detected companies gives us the data we need to build it.
