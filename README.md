@@ -42,15 +42,124 @@ read, stored or transmitted** — only measured.
 
 ---
 
-## Assignment 3 prototype — Form Whisper
+## Assignment 3 · Our two ideas
+
+For Assignment 3 we added two ideas for making tracking felt. Each idea lives in
+its own folder and has its own switch in the Tracker Eye panel. The big eye and
+the data miners keep working, so everything can be compared on the same page.
+
+| Idea | In one sentence | Panel switch | Folder |
+|---|---|---|---|
+| [Form Whisper](#form-whisper) | When you click a personal form field, a short note names the tracking companies on the page and what this kind of data can enable. | **Form Whisper** (off by default) | `src/content/form-whisper/` |
+| [Company Eyes](#company-eyes) | One small eye per tracking company, in its colours; each eye opens wider the more that company tracks, and they read along while you type. | **Company eyes** (on by default) | `src/content/company-eyes/` |
+
+To try them: `npm run build`, load the extension (see
+[Build instructions](#build-instructions)), run `npm run study` and open
+`http://localhost:8137`. Both ideas react when you click into a form field: the
+Form Whisper note appears below the field, and the company eyes fly beside it
+(or above it when the field spans the whole width), so they do not cover each
+other.
+
+### Form Whisper
 
 Turn on **Form Whisper** in the Tracker Eye popup, then open the Nimbus Market sign-up page and focus the email field before typing. If the extension has detected tracking companies on that page, a short note shows how many there are and names up to three of them, each with a colour dot taken from the miner shirts, plus "+N more" for the rest. A second sentence says what this type of data (email, name, phone, address, birthday, password, payment, ID number or gender) *can* enable. It says "can" because the extension only sees which trackers are on the page, not whether they receive what you type. The note stays until you type in the field, click **OK** or move to another element. After **OK** it stays closed for that field until focus moves elsewhere. Form Whisper uses only the field's metadata (type, name, label, autocomplete) and never reads, stores or sends what you type. The Mock tracker intensity slider does not change the count or the names. For the demo, open `http://localhost:8137/connect.html` and click the referral email field. Select **Skip this field** in the note to move focus to the existing **Skip for now** link. You can then choose whether to follow it. This extra guidance is specific to the Nimbus Market fixture.
 
 Added `src/content/form-whisper/form-whisper.ts`. Updated `src/content/index.ts`, `src/shared/types.ts`, `src/popup/popup.html`, and `src/popup/popup.ts` to connect the feature and its switch.
 
+### Company Eyes
+
+**The idea.** The Tracker Eye shows *that* somebody is watching, but you have to
+open the panel to see *how many* companies are watching and *who* they are.
+Company Eyes replaces the one big eye with a small crowd: **one eye for every
+tracking company detected on the page**, each with an iris in that company's
+colours (Google's iris has its four colours). A label above the eyes says the
+count in words, e.g. "7 companies are watching". Hovering an eye while the
+eyes rest in their corner shows the company's name, its tracker category, its
+requests and cookies, and its own tracking score.
+
+What the eyes show:
+
+| Feature | What it means |
+|---|---|
+| Number of eyes | One per detected tracking company (at most 20; any more appear as "+N"). |
+| Iris colour | The company's brand colours. |
+| Size | How many tracker requests that company got, *compared with the other companies on this page* (biggest = most requests). |
+| Openness, blinking, pupil, glow | How hard *that* company tracks, from its own score (see below). A company that barely tracks dozes half-closed; a heavy tracker stares wide open, hardly blinks and glows. |
+| Red veins | That company tracks very heavily: its own score is about 70 % or more. Light trackers never get veins, even when all eyes stare at a sensitive field. |
+| A new eye opening | A company was just detected; the crowd grows while the page loads. |
+
+Like the big eye, the company eyes **read along while you type**: when you click
+into a form field the whole group flies next to it and every iris follows the
+caret, letter by letter, then sweeps back over the text when you pause. How hard
+they stare depends on what the field asks for (a birthday or password gets a
+wide-eyed, unblinking stare; a hobby tick box barely registers), and the label
+changes to e.g. "7 companies are watching you type your birthday". So that the
+group never gets in the way of the form, it shrinks by 20 % while reading, sits
+beside the field (or above it when the field spans the whole width, i.e. over
+what is already filled in rather than the fields still to come), and lets
+clicks pass through to the page. Hover labels therefore only work while the
+eyes rest in their corner.
+
+**How to turn it on.** Open the Tracker Eye panel (toolbar icon). Below
+*Data miners* there are three new controls:
+
+* **Company eyes**: switches the idea on or off (on by default).
+* **Company eyes corner**: where the eyes rest (bottom-left by default).
+* **Company eyes size**: height of the biggest eye, 24 to 80 px (60 px by default).
+
+The existing **Mock tracker intensity** slider also drives the company eyes: while
+it is on, all eyes take the slider's value, which is handy for demos. For a
+clear view of the company eyes, switch *Show the eye* off so the big eye does
+not fly to the same field (note that this also hides the data miners).
+
+**The per-company score.** Each company's score (0 to 100 %) is computed from
+what the extension detected for that company on this page: its tracker requests
+weighted by category (the same category weights as the page score in
+`src/shared/scoring-config.ts`), plus each tracker domain beyond its first and
+each domain that set a third-party cookie, passed through a saturating curve
+(roughly: 1 advertising request ≈ 12 %, 8 ≈ 63 %, 16 ≈ 86 %). The inputs are
+measured; **the weighting is our own design choice** and has not been validated.
+It is defined in `COMPANY_SCORE` in `src/content/company-eyes/feed.ts`.
+
+**Honest and private.**
+
+* Only companies the extension really detected get an eye. If the full company
+  list cannot be matched to the page, only the top five are named and the rest
+  appear as "+N".
+* The eyes show which companies are **present and how active they are**, not
+  what data they **receive**. The extension never looks inside requests.
+* Like the big eye, the eyes only measure a field: its kind, its position and
+  the caret's pixel position (`src/content/fields.ts`). The typed text is never
+  stored, shown or sent. Nothing is sent to any server.
+
+**Files added**
+
+| File | Purpose |
+|---|---|
+| `src/content/company-eyes/index.ts` | Entry point (its own content-script bundle). |
+| `src/content/company-eyes/company-eyes.ts` | Drawing and behaviour of the eyes. |
+| `src/content/company-eyes/feed.ts` | Which companies are on the page, their per-company score, and the page intensity. |
+| `src/content/company-eyes/brands.ts` | Company colours (copied from the miners' shirts). |
+| `src/content/company-eyes/settings.ts` | On/off, corner and size, saved under their own storage key (`companyEyes`). |
+| `src/popup/company-eyes-panel.ts` | Adds the three controls to the panel. |
+
+**Existing files changed** (only to load the new code; nothing else):
+
+* `src/manifest.json`: adds `content/company-eyes.js` to the content scripts.
+* `scripts/build.mjs`: adds the two new bundles.
+* `src/popup/popup.html`: loads `company-eyes-panel.js`.
+
+The idea reuses `src/content/eye/behavior.ts` (calm-to-staring behaviour),
+`src/content/fields.ts` (field kind, sensitivity and caret position) and
+`src/shared/scoring-config.ts` without changing them. Company Eyes does not
+change the big eye, the miners, the shared `Config`, the background script or
+`popup.ts`; its settings are stored separately.
+
+---
 
 ## Table of contents
 
+* [Assignment 3 · Our two ideas](#assignment-3--our-two-ideas)
 
 1. [Deliverable 1 — Which extension to fork (recommendation)](#1--recommendation-which-open-source-base-to-use)
 2. [Deliverable 2 — Architecture overview](#2--architecture-overview)
@@ -573,94 +682,6 @@ for every participant (unlike a learning-based detector).
 * **Character counts are approximate for exotic controls.** A `<select>` or tick
   box is logged as 1 character ("chose something"), not as the option's text.
 * **Temporary add-on** resets on restart; sign it for long studies.
-
-## Assignment 3 · Company Eyes
-
-**The idea.** The Tracker Eye shows *that* somebody is watching, but you have to
-open the panel to see *how many* companies are watching and *who* they are.
-Company Eyes replaces the one big eye with a small crowd: **one eye for every
-tracking company detected on the page**, each with an iris in that company's
-colours (Google's iris has its four colours). A label above the eyes says the
-count in words, e.g. "7 companies are watching". Hovering an eye while the
-eyes rest in their corner shows the company's name, its tracker category, its
-requests and cookies, and its own tracking score.
-
-What the eyes show:
-
-| Feature | What it means |
-|---|---|
-| Number of eyes | One per detected tracking company (at most 20; any more appear as "+N"). |
-| Iris colour | The company's brand colours. |
-| Size | How many tracker requests that company got, *compared with the other companies on this page* (biggest = most requests). |
-| Openness, blinking, pupil, glow | How hard *that* company tracks, from its own score (see below). A company that barely tracks dozes half-closed; a heavy tracker stares wide open, hardly blinks and glows. |
-| Red veins | That company tracks very heavily: its own score is about 70 % or more. Light trackers never get veins, even when all eyes stare at a sensitive field. |
-| A new eye opening | A company was just detected; the crowd grows while the page loads. |
-
-Like the big eye, the company eyes **read along while you type**: when you click
-into a form field the whole group flies next to it and every iris follows the
-caret, letter by letter, then sweeps back over the text when you pause. How hard
-they stare depends on what the field asks for (a birthday or password gets a
-wide-eyed, unblinking stare; a hobby tick box barely registers), and the label
-changes to e.g. "7 companies are watching you type your birthday". So that the
-group never gets in the way of the form, it shrinks by 20 % while reading, sits
-beside the field (or above it when the field spans the whole width, i.e. over
-what is already filled in rather than the fields still to come), and lets
-clicks pass through to the page. Hover labels therefore only work while the
-eyes rest in their corner.
-
-**How to turn it on.** Open the Tracker Eye panel (toolbar icon). Below
-*Data miners* there are three new controls:
-
-* **Company eyes**: switches the idea on or off (on by default).
-* **Company eyes corner**: where the eyes rest (bottom-left by default).
-* **Company eyes size**: height of the biggest eye, 24 to 80 px (60 px by default).
-
-The existing **Mock tracker intensity** slider also drives the company eyes: while
-it is on, all eyes take the slider's value, which is handy for demos. To compare
-the two ideas cleanly, switch *Show the eye* off so the big eye does not fly to
-the same field (note that this also hides the data miners).
-
-**The per-company score.** Each company's score (0 to 100 %) is computed from
-what the extension detected for that company on this page: its tracker requests
-weighted by category (the same category weights as the page score in
-`src/shared/scoring-config.ts`), plus each tracker domain beyond its first and
-each domain that set a third-party cookie, passed through a saturating curve
-(roughly: 1 advertising request ≈ 12 %, 8 ≈ 63 %, 16 ≈ 86 %). The inputs are
-measured; **the weighting is our own design choice** and has not been validated.
-It is defined in `COMPANY_SCORE` in `src/content/company-eyes/feed.ts`.
-
-**Honest and private.**
-
-* Only companies the extension really detected get an eye. If the full company
-  list cannot be matched to the page, only the top five are named and the rest
-  appear as "+N".
-* The eyes show which companies are **present and how active they are**, not
-  what data they **receive**. The extension never looks inside requests.
-* Like the big eye, the eyes only measure a field: its kind, its position and
-  the caret's pixel position (`src/content/fields.ts`). The typed text is never
-  stored, shown or sent. Nothing is sent to any server.
-
-**Files added**
-
-| File | Purpose |
-|---|---|
-| `src/content/company-eyes/index.ts` | Entry point (its own content-script bundle). |
-| `src/content/company-eyes/company-eyes.ts` | Drawing and behaviour of the eyes. |
-| `src/content/company-eyes/feed.ts` | Which companies are on the page, their per-company score, and the page intensity. |
-| `src/content/company-eyes/brands.ts` | Company colours (copied from the miners' shirts). |
-| `src/content/company-eyes/settings.ts` | On/off, corner and size, saved under their own storage key (`companyEyes`). |
-| `src/popup/company-eyes-panel.ts` | Adds the three controls to the panel. |
-
-**Existing files changed** (only to load the new code; nothing else):
-
-* `src/manifest.json`: adds `content/company-eyes.js` to the content scripts.
-* `scripts/build.mjs`: adds the two new bundles.
-* `src/popup/popup.html`: loads `company-eyes-panel.js`.
-
-The idea reuses `src/content/eye/behavior.ts` (calm-to-staring behaviour),
-`src/content/fields.ts` (field kind, sensitivity and caret position) and
-`src/shared/scoring-config.ts` without changing them. The big eye, the miners,
-the shared `Config`, the background script and `popup.ts` are untouched.
 
 ---
 
