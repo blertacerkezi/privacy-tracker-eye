@@ -31,11 +31,11 @@ When we click a personal form field, a small note beside it tells us how many tr
 
 ![Email field before and after clicking](docs/report-sketches/form-whisper.png)
 
-### 2. Edge Stripes
+### 2. Company Eyes
 
-A thin stripe at the edge of the page represents each detected tracking company, and hovering over a stripe shows the company name.
+Every tracking company detected on the page gets its own small eye in that company's colours, and each eye opens wider the more that company tracks.
 
-![One versus three trackers with a name on hover](docs/report-sketches/edge-stripes.png)
+![Several small eyes in company colours, one opened wide](docs/report-sketches/company-eyes.png)
 
 ### 3. Tracking Receipt
 
@@ -62,4 +62,32 @@ All names and numbers in the sketches are examples.
 
 Form Whisper. This gives us a cue while we are still deciding whether to fill in a personal field. It uses the field type and the detected company count, and the note stays small so the field is easy to use. We can build it with the signals Tracker Eye already provides.
 
-Edge Stripes. This makes the number of detected companies visible at a glance. The stripes sit at the edge of the page, and names appear only on hover so they take up little space. The existing list of detected companies gives us the data we need to build it.
+Company Eyes. This shows at a glance how many companies were detected and who they are, which is our second problem. We first planned Edge Stripes for this, but one eye per company shows the same count and names and keeps the feeling of being watched, so we replaced the stripes. The eyes only stand for companies Tracker Eye really detects, stay small in a corner and show details only on hover. They also react as soon as we click a form field, which helps with our first problem.
+
+## Task 3 — Prototypes
+
+**[TODO: Form Whisper prototype]**
+
+### Company Eyes
+
+Company Eyes puts one small eye in a corner of the screen for every tracking company that Tracker Eye detects on the page. The iris has the company's colours, and a label above the eyes says how many companies are watching. Hovering over an eye shows the company's name, its tracker category, its number of requests and its tracking score.
+
+- **Size:** how many tracker requests the company got, compared with the other companies on the page.
+- **Openness:** how much that company tracks. A company that barely tracks keeps its eye half closed. A company that tracks a lot stares wide open, hardly blinks and gets red veins.
+- **Reading along:** when we click a form field, the eyes fly next to it and follow the cursor while we type. They stare harder at fields like birthday or password.
+
+The panel has a switch, a corner setting and a size setting. The mock intensity slider sets all eyes to the same value, which we use for the demo.
+
+![Company Eyes on Nimbus Market](docs/report-sketches/company-eyes-screenshot.png)
+
+Tracker Eye measures the companies, their categories, requests, domains and cookies. The tracking score that sets how open an eye is comes from our own formula: requests weighted by tracker category (with the weights from Tracker Eye's page score), plus extra domains and cookies. We have not tested whether this formula is a good measure. The eyes show which companies are on the page and how active they are, but not which data they receive. When the label says "7 companies are watching you type your birthday", it means their trackers are on the page while we type, not that they received the birthday.
+
+We left out Edge Stripes because the eyes cover it. At most 20 eyes are shown; more companies appear as "+N".
+
+## Declaration of support and tools
+
+We used Claude Code (Anthropic) as a coding agent for Company Eyes. It explained the project, wrote the code from our descriptions, wrote the README section and drafted parts of this report. We decided on the idea and how the eyes should behave, tried each version in Chrome on Nimbus Market and asked for changes, for example removing the edge stripes and changing the number of eyes, the eye size and the thickness of the veins.
+
+Working with the coding agent went very smoothly and easily. We described each idea in plain words, and it built a working version that we could try out straight away. Most of our time went into trying the eyes on Nimbus Market and asking for small visual changes, which it made quickly. It also pointed out where our design could mislead, for example that the eyes show which companies are on the page but not which data they receive, and that the per-company score is our own formula. We added both points to this report. The sketch of Company Eyes was also drawn with Claude Code.
+
+**[TODO: tools and help for Task 1, Task 2 and Form Whisper]**

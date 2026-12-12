@@ -27,6 +27,9 @@ const entryPoints = {
   "content/index": "src/content/index.ts",
   "content/fingerprint-probe": "src/content/fingerprint-probe.ts",
   "popup/popup": "src/popup/popup.ts",
+  // Company eyes: separate bundles, so existing code is unchanged.
+  "content/company-eyes": "src/content/company-eyes/index.ts",
+  "popup/company-eyes-panel": "src/popup/company-eyes-panel.ts",
 };
 
 /**
