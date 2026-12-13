@@ -66,7 +66,20 @@ Company Eyes. This shows at a glance how many companies were detected and who th
 
 ## Task 3 — Prototypes
 
-**[TODO: Form Whisper prototype]**
+### Form Whisper
+
+Form Whisper gives a cue at the moment we click into a form field, before we type anything. A small note appears below the field and says how many tracking companies Tracker Eye detected on the page. It names up to three of them, each with a dot in the company's colours, and shows "+N more" for the rest. A short sentence below says what this kind of data can enable, for example "Your address can reveal where you live." or "Your email can link your visits across many websites."
+
+- **When:** as soon as a form field gets focus, so the cue comes while we are still deciding whether to fill it in. This addresses our first problem from Task 1.
+- **Which fields:** every field type Tracker Eye recognises has its own sentence, from email, name and address to passwords and payment details. Fields that do not fit any type get "Even this field can be linked to your profile.", so a text field never looks as if it is not tracked.
+- **How long:** the note stays until we start typing or click "OK". After "OK" it stays closed for that field until we move to another one. If no tracker is detected on the page, no note appears.
+- **Colours:** the dots use the same company colours as the data miners. If a company colour is too dark to see on the dark note, the dot uses a lighter colour from the company's shirt, often white.
+
+The panel has a Form Whisper switch. The eye, the data miners and Company Eyes keep working next to it.
+
+![Form Whisper on Nimbus Market](docs/report-sketches/form-whisper-screenshot.png)
+
+Form Whisper only uses the field's type, name, label and autocomplete attribute, never what we type. All sentences say "can", because Tracker Eye detects which companies are on the page but cannot show that they receive the data from this field. The company names and the count come from Tracker Eye's own detection. The sentences about what each data type can enable are our own wording and are meant as typical risks, not as claims about this specific page.
 
 ### Company Eyes
 
@@ -90,4 +103,6 @@ We used Claude Code (Anthropic) as a coding agent for Company Eyes. It explained
 
 Working with the coding agent went very smoothly and easily. We described each idea in plain words, and it built a working version that we could try out straight away. Most of our time went into trying the eyes on Nimbus Market and asking for small visual changes, which it made quickly. It also pointed out where our design could mislead, for example that the eyes show which companies are on the page but not which data they receive, and that the per-company score is our own formula. We added both points to this report. The sketch of Company Eyes was also drawn with Claude Code.
 
-**[TODO: tools and help for Task 1, Task 2 and Form Whisper]**
+For Form Whisper we also used Claude Code (Anthropic) as a coding agent. We decided what the note should show (company names, a sentence per data type, staying visible until we type or click "OK"), and it wrote the code, the README section and a first draft of this section. We tested each version in Chrome on Nimbus Market and asked for changes, for example a lighter dot when a company colour was hard to see, and showing the note for all field types after feedback from our group.
+
+**[TODO: tools and help for Task 1 and Task 2]**
