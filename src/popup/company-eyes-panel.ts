@@ -1,9 +1,8 @@
 // Panel controls for the company eyes.
 // -----------------------------------------------------------------------------
-// A separate popup script, so popup.ts stays untouched: it adds the on/off
-// switch, a corner picker and a size slider right below the "Data miners"
-// switch (or at the end of the controls if that switch is not found), and saves
-// them under the company eyes' own storage key. The existing "Mock tracker
+// The on/off switch sits beside Form Whisper, with the corner and size
+// controls below Data miners. Settings use the company eyes' own storage key.
+// The existing "Mock tracker
 // intensity" slider drives the company eyes as well; nothing extra is needed.
 
 import {
@@ -64,13 +63,15 @@ async function install(): Promise<void> {
   size.addEventListener("input", () => (sizeVal.textContent = `${size.value}px`));
   size.addEventListener("change", () => void saveCompanyEyes({ size: Number(size.value) }));
 
-  const nodes: HTMLElement[] = [
-    row("Company eyes", enabled),
+  const switchNodes = [
+    row("Company Eyes", enabled),
     hint(
       "One small eye per tracking company, in its colours; bigger eyes got more requests. " +
         "Each eye opens wider the harder its company tracks (the mock slider sets all at once); they fly to " +
         "fields you fill in to read along. Hover an eye for the company.",
     ),
+  ];
+  const settingsNodes = [
     row("Company eyes corner", corner),
     hint("The screen corner where the company eyes rest."),
     row("Company eyes size", size, sizeVal),
@@ -78,11 +79,18 @@ async function install(): Promise<void> {
   ];
 
   const controls = document.querySelector(".controls") ?? document.body;
+  const whisperHint = document.getElementById("formWhisper")?.closest("label")?.nextElementSibling;
+  if (whisperHint?.parentElement === controls) {
+    whisperHint.after(...switchNodes);
+  } else {
+    controls.prepend(...switchNodes);
+  }
+
   const minersHint = document.getElementById("miners")?.closest("label")?.nextElementSibling;
   if (minersHint && minersHint.parentElement === controls) {
-    minersHint.after(...nodes);
+    minersHint.after(...settingsNodes);
   } else {
-    controls.append(...nodes);
+    controls.append(...settingsNodes);
   }
 }
 
